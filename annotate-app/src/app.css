@@ -1,0 +1,186 @@
+/* Light only: a bright room and one shared laptop, so every participant sees the same screen. */
+:root {
+  --bg: #ffffff;
+  --text: #111827;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --field: #d1d5db;
+  --hover: #f9fafb;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-tint: #eff6ff;
+  --accent-edge: #bfdbfe;
+  --accent-ink: #1e40af;
+  --danger: #dc2626;
+  --danger-tint: #fef2f2;
+  --ink: #111827; /* drawing strokes */
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius: 8px;
+
+  font-family: 'Noto Sans Thai Variable', 'Leelawadee UI', 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  caret-color: var(--accent);
+}
+
+::selection {
+  background: var(--accent-edge);
+  color: var(--text);
+}
+
+html {
+  scrollbar-color: var(--field) transparent;
+  scrollbar-width: thin;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+h1 {
+  font-size: 1.875rem;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+/* ---------- fields ---------- */
+
+.field {
+  height: 48px;
+  padding: 0 14px;
+  border: 1px solid var(--field);
+  border-radius: var(--radius);
+  background: var(--bg);
+  font-size: 1.125rem;
+  outline: none;
+  transition: border-color 0.12s, box-shadow 0.12s;
+}
+.field::placeholder {
+  color: var(--muted);
+}
+.field:hover {
+  border-color: #9ca3af;
+}
+.field:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(37 99 235 / 0.18);
+}
+.field[aria-invalid='true'] {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgb(220 38 38 / 0.14);
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--field);
+  background: var(--bg);
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.12s, border-color 0.12s, color 0.12s;
+}
+.btn:hover:not(:disabled) {
+  background: var(--hover);
+  border-color: #9ca3af;
+}
+.btn:disabled {
+  cursor: not-allowed;
+  color: #9ca3af;
+  background: var(--hover);
+  border-color: var(--line);
+}
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.btn.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+/* disabled primary keeps its blue identity, so the empty screen still shows where the action is */
+.btn.primary:disabled {
+  background: var(--accent-tint);
+  border-color: var(--accent-edge);
+  color: #7d9bd8;
+}
+.btn.small {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 0.875rem;
+}
+
+.link {
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--accent);
+  font-weight: 500;
+  cursor: pointer;
+  text-underline-offset: 3px;
+}
+.link:hover {
+  text-decoration: underline;
+}
+.link.danger {
+  color: var(--danger);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- small pieces ---------- */
+
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 6px;
+  border: 1px solid var(--field);
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}

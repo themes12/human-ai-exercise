@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Organizer UIDs are provisioned by the project owner in the console.
+    // A participant document contains a revision and either a session or a reset marker.
+    match /annotationOrganizers/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+    }
+    match /annotationDatasets/quickdraw-v2-with-dragon/participants/{id} {
+      function authorized() {
+        return id in ['1', '2', '3', '4', '5'] && request.auth != null;
+      }
+      function validEntry() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['revision', 'state']) && d.revision is string
+          && d.revision.size() == 36 && (d.state == null || (
+            d.state is map && d.state.user == int(id) && d.state.version == 1
+            && d.state.records is list && d.state.records.size() <= 60
+            && d.state.planSignature is string && d.state.startedAt is string
+            && d.state.updatedAt is string && (d.state.current == null || d.state.current is map)
+          ));
+      }
+      allow get: if authorized();
+      allow create: if authorized() && validEntry() && request.resource.data.state != null;
+      allow update: if authorized() && validEntry() && (
+        (request.resource.data.state != null && (resource.data.state == null ||
+          request.resource.data.state.records.size() >= resource.data.state.records.size())) ||
+        exists(/databases/$(database)/documents/annotationOrganizers/$(request.auth.uid))
+      );
+    }
+  }
+}

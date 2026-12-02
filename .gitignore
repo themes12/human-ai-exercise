@@ -1,0 +1,43 @@
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+.firebase/
+*-firebase-adminsdk-*.json
+application_default_credentials.json
+.claude/settings.local.json
+
+# Node and Python working files
+node_modules/
+dist/
+*.tsbuildinfo
+*.log
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Experiment exports, participant data and local run state
+/exports/
+firebase-participants-*.json
+annotations-all-*.json
+annotations-all-*.csv
+annotations-user*-*.csv
+/redraw_v2_progress.json
+
+# Generated previews and screenshots
+/v2-design-previews/
+/laleng-canvas/previews/
+/screen_before.png
+/doodle-result.png
+/continuous-doodle-result.png
+
+# Local design tool state
+/.impeccable/mocks/
+/.impeccable/questions/
+/.impeccable/review/
+
+# Operating system metadata
+.DS_Store
+Thumbs.db
+desktop.ini

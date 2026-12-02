@@ -1,0 +1,531 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-17T00:00:00Z",
+  "title": "Design System: ทายภาพวาด (annotate-app)",
+  "extensions": {
+    "colorMeta": {
+      "accent": {
+        "role": "primary",
+        "displayName": "Form Blue",
+        "canonical": "#2563eb",
+        "tonalRamp": [
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#60a5fa",
+          "#bfdbfe",
+          "#dbeafe",
+          "#eff6ff"
+        ]
+      },
+      "accent-hover": {
+        "role": "primary",
+        "displayName": "Pressed Blue",
+        "canonical": "#1d4ed8",
+        "tonalRamp": [
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#60a5fa",
+          "#bfdbfe",
+          "#dbeafe",
+          "#eff6ff"
+        ]
+      },
+      "accent-ink": {
+        "role": "primary",
+        "displayName": "Choice Ink",
+        "canonical": "#1e40af",
+        "tonalRamp": [
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#60a5fa",
+          "#bfdbfe",
+          "#dbeafe",
+          "#eff6ff"
+        ]
+      },
+      "accent-edge": {
+        "role": "primary",
+        "displayName": "Choice Edge",
+        "canonical": "#bfdbfe",
+        "tonalRamp": [
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#60a5fa",
+          "#bfdbfe",
+          "#dbeafe",
+          "#eff6ff"
+        ]
+      },
+      "accent-edge-hover": {
+        "role": "primary",
+        "displayName": "Choice Hover Edge",
+        "canonical": "#93c5fd",
+        "tonalRamp": [
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#60a5fa",
+          "#bfdbfe",
+          "#dbeafe",
+          "#eff6ff"
+        ]
+      },
+      "accent-tint": {
+        "role": "primary",
+        "displayName": "Choice Wash",
+        "canonical": "#eff6ff",
+        "tonalRamp": [
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#60a5fa",
+          "#bfdbfe",
+          "#dbeafe",
+          "#eff6ff"
+        ]
+      },
+      "accent-tint-hover": {
+        "role": "primary",
+        "displayName": "Choice Hover Wash",
+        "canonical": "#dbeafe",
+        "tonalRamp": [
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#60a5fa",
+          "#bfdbfe",
+          "#dbeafe",
+          "#eff6ff"
+        ]
+      },
+      "accent-disabled-text": {
+        "role": "primary",
+        "displayName": "Muted Blue Label",
+        "canonical": "#7d9bd8",
+        "tonalRamp": [
+          "#1e3a8a",
+          "#1e40af",
+          "#1d4ed8",
+          "#2563eb",
+          "#7d9bd8",
+          "#bfdbfe",
+          "#dbeafe",
+          "#eff6ff"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#6b7280",
+          "#9ca3af",
+          "#e5e7eb",
+          "#f9fafb",
+          "#ffffff"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink (drawing strokes)",
+        "canonical": "#111827",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#9ca3af",
+          "#e5e7eb",
+          "#f9fafb"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Ink (text)",
+        "canonical": "#111827",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#9ca3af",
+          "#e5e7eb",
+          "#f9fafb"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Slate Grey",
+        "canonical": "#6b7280",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#9ca3af",
+          "#e5e7eb",
+          "#f9fafb"
+        ]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Strong Border",
+        "canonical": "#9ca3af",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#9ca3af",
+          "#e5e7eb",
+          "#f9fafb"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field Border",
+        "canonical": "#d1d5db",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#d1d5db",
+          "#e5e7eb",
+          "#f9fafb"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#e5e7eb",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#9ca3af",
+          "#e5e7eb",
+          "#f9fafb"
+        ]
+      },
+      "hover": {
+        "role": "neutral",
+        "displayName": "Whisper Grey",
+        "canonical": "#f9fafb",
+        "tonalRamp": [
+          "#111827",
+          "#1f2937",
+          "#374151",
+          "#4b5563",
+          "#6b7280",
+          "#9ca3af",
+          "#e5e7eb",
+          "#f9fafb"
+        ]
+      },
+      "danger": {
+        "role": "error",
+        "displayName": "Alert Red",
+        "canonical": "#dc2626",
+        "tonalRamp": [
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
+          "#dc2626",
+          "#f87171",
+          "#fecaca",
+          "#fee2e2",
+          "#fef2f2"
+        ]
+      },
+      "danger-ink": {
+        "role": "error",
+        "displayName": "Alert Ink",
+        "canonical": "#991b1b",
+        "tonalRamp": [
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
+          "#dc2626",
+          "#f87171",
+          "#fecaca",
+          "#fee2e2",
+          "#fef2f2"
+        ]
+      },
+      "danger-tint": {
+        "role": "error",
+        "displayName": "Alert Wash",
+        "canonical": "#fef2f2",
+        "tonalRamp": [
+          "#7f1d1d",
+          "#991b1b",
+          "#b91c1c",
+          "#dc2626",
+          "#f87171",
+          "#fecaca",
+          "#fee2e2",
+          "#fef2f2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The login welcome title only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The question title on each trial, the done screen and the organizer page; 1.5rem under 520px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Choice-row labels and text typed in fields."
+      },
+      "body-lead": {
+        "displayName": "Body Lead",
+        "purpose": "Login lead and done-screen description, max 60ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, rule lists and button labels (600)."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Header counter and participant line, reveal percentage, table cells."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Word-type tag; help lines at the same size in 400 (500 red on error)."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Table column headings, step counters, the full-drawing label."
+      }
+    },
+    "shadows": [
+      {
+        "name": "focus-ring",
+        "value": "0 0 0 3px rgb(37 99 235 / 0.18)",
+        "purpose": "Field focus state only. Not elevation; content never carries a shadow."
+      },
+      {
+        "name": "error-ring",
+        "value": "0 0 0 3px rgb(220 38 38 / 0.14)",
+        "purpose": "Invalid field state only."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Exponential ease-out shared by the progress fill, the check and the question slide-up (Svelte expoOut)."
+      },
+      {
+        "name": "choice-confirm-hold",
+        "value": "280ms",
+        "purpose": "Picked choice holds, filled blue with its check, before advancing. 0ms under prefers-reduced-motion."
+      },
+      {
+        "name": "question-slide-up",
+        "value": "240ms, translateY 16px to 0, expo-out",
+        "purpose": "The next question enters. The one authored transition. 0ms under prefers-reduced-motion."
+      },
+      {
+        "name": "state-colour",
+        "value": "120ms",
+        "purpose": "Background, border and colour changes on buttons, fields, choices and meter segments."
+      },
+      {
+        "name": "choice-dim",
+        "value": "200ms opacity to 0.45",
+        "purpose": "The unpicked choice recedes."
+      },
+      {
+        "name": "check-in",
+        "value": "250ms scale 0.6 to 1, ease-out; opacity 150ms",
+        "purpose": "Check appears in the picked choice row."
+      },
+      {
+        "name": "progress-fill",
+        "value": "400ms scaleX, ease-out",
+        "purpose": "Top progress bar advances."
+      },
+      {
+        "name": "stroke-reveal",
+        "value": "linear, 380ms per 10%, max 1400ms",
+        "purpose": "Ink reveal on the canvas at constant pen speed, so pacing never hints at the source."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "trial-compact",
+        "value": "520px"
+      },
+      {
+        "name": "admin-stack",
+        "value": "560px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action per screen; disabled keeps a muted blue identity.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Submit</button> <button class=\"ds-btn ds-btn-primary\" disabled>Submit</button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 20px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; color: #111827; font: 600 1rem/1.5 'Noto Sans Thai Variable', 'Leelawadee UI', 'Segoe UI', sans-serif; white-space: nowrap; cursor: pointer; transition: background-color 0.12s, border-color 0.12s, color 0.12s; } .ds-btn-primary { background: #2563eb; border-color: #2563eb; color: #fff; } .ds-btn-primary:hover:not(:disabled) { background: #1d4ed8; border-color: #1d4ed8; } .ds-btn:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; } .ds-btn-primary:disabled { cursor: not-allowed; background: #eff6ff; border-color: #bfdbfe; color: #7d9bd8; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Supporting actions such as revealing more of the drawing or returning from the organizer page.",
+      "html": "<button class=\"ds-btn-secondary\">Show more +10%</button> <button class=\"ds-btn-secondary\" disabled>Fully shown</button>",
+      "css": ".ds-btn-secondary { display: inline-flex; align-items: center; justify-content: center; height: 48px; padding: 0 20px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; color: #111827; font: 600 1rem/1.5 'Noto Sans Thai Variable', 'Leelawadee UI', 'Segoe UI', sans-serif; cursor: pointer; transition: background-color 0.12s, border-color 0.12s, color 0.12s; } .ds-btn-secondary:hover:not(:disabled) { background: #f9fafb; border-color: #9ca3af; } .ds-btn-secondary:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; } .ds-btn-secondary:disabled { cursor: not-allowed; color: #9ca3af; background: #f9fafb; border-color: #e5e7eb; }"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Bordered form field with a blue focus ring and a red invalid state.",
+      "html": "<input class=\"ds-field\" placeholder=\"Type your answer, e.g. apple\" /> <input class=\"ds-field\" aria-invalid=\"true\" value=\"แมว\" />",
+      "css": ".ds-field { height: 48px; padding: 0 14px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; color: #111827; font: 400 1.125rem/1.5 'Noto Sans Thai Variable', 'Leelawadee UI', 'Segoe UI', sans-serif; outline: none; transition: border-color 0.12s, box-shadow 0.12s; } .ds-field::placeholder { color: #6b7280; } .ds-field:hover { border-color: #9ca3af; } .ds-field:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgb(37 99 235 / 0.18); } .ds-field[aria-invalid='true'] { border-color: #dc2626; box-shadow: 0 0 0 3px rgb(220 38 38 / 0.14); }"
+    },
+    {
+      "name": "Choice Row",
+      "kind": "custom",
+      "refersTo": "choice",
+      "description": "Full-width tinted choice row that fills blue with a check when picked.",
+      "html": "<div class=\"ds-choices\"><button class=\"ds-choice ds-picked\"><span>A person</span><svg class=\"ds-check\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M5 10.5l3.2 3.2L15 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button><button class=\"ds-choice\"><span>An AI</span><svg class=\"ds-check\" viewBox=\"0 0 20 20\" aria-hidden=\"true\"><path d=\"M5 10.5l3.2 3.2L15 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg></button></div>",
+      "css": ".ds-choices { display: grid; gap: 8px; width: 360px; } .ds-choice { display: flex; align-items: center; justify-content: space-between; width: 100%; height: 52px; padding: 0 16px 0 20px; text-align: left; border: 1px solid #bfdbfe; border-radius: 8px; background: #eff6ff; color: #1e40af; font: 600 1.125rem/1.5 'Noto Sans Thai Variable', 'Leelawadee UI', 'Segoe UI', sans-serif; cursor: pointer; transition: background-color 0.12s, border-color 0.12s, color 0.12s, opacity 0.2s; } .ds-choice:hover { background: #dbeafe; border-color: #93c5fd; } .ds-choice:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; } .ds-choice.ds-picked { background: #2563eb; border-color: #2563eb; color: #fff; } .ds-check { flex: none; width: 20px; height: 20px; opacity: 0; transform: scale(0.6); transition: opacity 0.15s, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-picked .ds-check { opacity: 1; transform: none; }"
+    },
+    {
+      "name": "Word-type Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Hairline tag naming the word type in English (Noun, Verb or Adjective), after a muted \"Word type:\" label.",
+      "html": "<span class=\"ds-type\">Word type: <span class=\"ds-tag\">Adjective</span></span>",
+      "css": ".ds-tag { display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 10px; border: 1px solid #e5e7eb; border-radius: 6px; color: #111827; font: 600 0.875rem/1.5 'Noto Sans Thai Variable', 'Leelawadee UI', 'Segoe UI', sans-serif; }"
+    },
+    {
+      "name": "Reveal Meter",
+      "kind": "custom",
+      "refersTo": "progress-bar",
+      "description": "Ten-step meter showing how much of the drawing is revealed, beside the percentage.",
+      "html": "<div class=\"ds-reveal\"><div class=\"ds-meter\"><span class=\"on\"></span><span class=\"on\"></span><span class=\"on\"></span><span class=\"on\"></span><span></span><span></span><span></span><span></span><span></span><span></span></div><span class=\"ds-pct\">Showing <b>40%</b></span></div>",
+      "css": ".ds-reveal { display: flex; align-items: center; gap: 12px; font: 400 0.9375rem/1.5 'Noto Sans Thai Variable', 'Leelawadee UI', 'Segoe UI', sans-serif; } .ds-meter { display: flex; gap: 3px; } .ds-meter span { width: 14px; height: 6px; border-radius: 2px; background: #e5e7eb; transition: background-color 0.12s; } .ds-meter span.on { background: #2563eb; } .ds-pct { color: #6b7280; } .ds-pct b { color: #111827; font-weight: 600; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Session Header",
+      "kind": "nav",
+      "refersTo": "progress-bar",
+      "description": "4px top progress bar and a slim right-aligned meta header with no app name and no middle dots.",
+      "html": "<div class=\"ds-head\"><div class=\"ds-progress\"><div style=\"transform: scaleX(0.2)\"></div></div><div class=\"ds-top\"><span class=\"ds-who\"><span><b>12</b> / 60</span><span class=\"ds-sep\"></span><span>Participant <b>3</b></span><button class=\"ds-link\">Switch participant</button></span></div></div>",
+      "css": ".ds-head { width: 640px; } .ds-progress { height: 4px; background: #e5e7eb; } .ds-progress div { height: 100%; background: #2563eb; transform-origin: left; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); } .ds-top { height: 60px; padding: 4px 24px 0; display: flex; align-items: center; justify-content: flex-end; } .ds-who { display: flex; align-items: center; gap: 12px; color: #6b7280; font: 400 0.9375rem/1.5 'Noto Sans Thai Variable', 'Leelawadee UI', 'Segoe UI', sans-serif; font-variant-numeric: tabular-nums; } .ds-who b { color: #111827; font-weight: 600; } .ds-sep { width: 1px; height: 16px; background: #e5e7eb; } .ds-link { padding: 0; border: none; background: none; color: #2563eb; font: inherit; font-weight: 500; cursor: pointer; text-underline-offset: 3px; } .ds-link:hover { text-decoration: underline; } .ds-link:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }"
+    },
+    {
+      "name": "Drawing Frame",
+      "kind": "card",
+      "refersTo": "drawing-frame",
+      "description": "White hairline frame holding the square canvas; black ink, no shadow.",
+      "html": "<div class=\"ds-frame\"><svg viewBox=\"0 0 400 400\" width=\"240\" height=\"240\" aria-hidden=\"true\"><path d=\"M120 300 L120 120 L200 80 L280 120 L280 300 Z M170 300 L170 230 L230 230 L230 300\" fill=\"none\" stroke=\"#111827\" stroke-width=\"4.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span class=\"ds-full\">Full drawing</span></div>",
+      "css": ".ds-frame { position: relative; display: flex; justify-content: center; width: 360px; height: 260px; border: 1px solid #e5e7eb; border-radius: 12px; background: #fff; overflow: hidden; } .ds-full { position: absolute; top: 12px; left: 12px; padding: 2px 8px; border-radius: 4px; background: #f9fafb; border: 1px solid #e5e7eb; color: #6b7280; font: 400 0.8125rem/1.5 'Noto Sans Thai Variable', 'Leelawadee UI', 'Segoe UI', sans-serif; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Quiet Questionnaire",
+    "overview": "The app is a research questionnaire built to the category standard of survey and form tools, at the craft level of Typeform, Tally and Qualtrics. One drawing and one question sit on a white page at a time. The question title carries the hierarchy, a muted description line sits under it, and the controls use the form-tool vocabulary: bordered fields, a solid blue primary button, and tinted choice rows that fill blue when picked. Nothing is themed or decorated. The participant's attention goes to the drawing and the one decision in front of them.\n\nDensity is calm and generous inside a narrow column. Participant screens use a centred 560–640px column under a slim right-aligned header; the organizer table widens to 800px. Depth comes from hairlines and quiet grey fills, never from shadows. The palette is Tailwind-family greys plus one blue, on a light theme only, because sessions run in a bright room on one shared laptop and every participant must see the same screen.\n\nThis build replaced an earlier look, which the user discarded: a centred rounded card with a soft shadow, pill badges and emoji. The app's working name never appears on screen, and no \"·\" middle-dot separator appears anywhere.",
+    "keyCharacteristics": [
+      "White page, one centred column, one question at a time.",
+      "Question title (30px, semibold) with a muted description line under it.",
+      "One accent, blue, kept for progress, the primary action, links, focus and selection.",
+      "Drawings are black ink on white, identical for human and AI sources.",
+      "Hairline borders and grey fills for structure; no cards or shadows on content.",
+      "One authored motion: the choice confirmation and slide-up to the next question."
+    ],
+    "rules": [
+      {
+        "name": "The One Blue Rule",
+        "body": "Blue (#2563eb) is the only accent. It marks progress, the primary action, links, focus and selection, and nothing else. No second accent, no blue decoration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Black Ink Rule",
+        "body": "Every drawing is stroked in Ink (#111827, from `--ink`) on Paper, at the same stroke width (4.5px at a 400px canvas, 28px padding), for human and AI sources alike. Never tint, colour-code or restyle a drawing by its source.",
+        "section": "colors"
+      },
+      {
+        "name": "The Bright Room Rule",
+        "body": "Light theme only, by design (`color-scheme: light`): a bright room and one shared laptop. Do not add a dark mode.",
+        "section": "colors"
+      },
+      {
+        "name": "The Title Carries It Rule",
+        "body": "Each screen has one large title and a muted description line directly beneath it (8px gap). Nothing sits above the title: no eyebrow, no kicker, no app name.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Numbers Rule",
+        "body": "Counters, percentages, participant numbers and table figures use tabular numerals, with the live value in semibold Ink and its frame in Slate Grey (\"**12** / 60\").",
+        "section": "typography"
+      },
+      {
+        "name": "The No-Scroll First Viewport Rule",
+        "body": "At 1280×720 the whole trial (progress bar, header, title, description, drawing frame, reveal row and answer row) fits without scrolling. Any addition to the trial screen must hold this.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Page Rule",
+        "body": "No cards around content and no shadows on content. The drawing frame and the organizer table are outlined with a hairline and sit directly on the page.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Confirmation Rule",
+        "body": "The interface has one authored motion. The picked choice holds for 280ms, then the next question slides up 16px into place over 240ms on an exponential ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`). Under `prefers-reduced-motion` both the hold and the slide are instant. Everything else is a state transition: 120ms colour changes, the 200ms dim, the 250ms check, and the 400ms progress fill.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "**Do** keep every drawing Ink (#111827, via `--ink`) on Paper, with the same stroke for human and AI sources.",
+      "**Do** reserve Form Blue (#2563eb) for progress, the primary action, links, focus and selection.",
+      "**Do** keep a disabled primary button in muted blue (#eff6ff fill, #bfdbfe border, #7d9bd8 text) rather than grey.",
+      "**Do** lead every screen with one 1.875rem semibold title and a Slate Grey description line under it.",
+      "**Do** separate header items and inline facts with spacing, line breaks, separate elements or a 1px hairline rule.",
+      "**Do** check that the trial fits a 1280×720 viewport without scrolling after any change to it.",
+      "**Do** use the 280ms hold plus 240ms expo-out slide for choice confirmation only, and make both instant under reduced motion."
+    ],
+    "donts": [
+      "**Don't** add a dark theme. The app is light only, by design.",
+      "**Don't** put content in a card or give content a shadow; the only shadow is the field focus ring.",
+      "**Don't** show the app's working name anywhere on screen: no header brand and no welcome title.",
+      "**Don't** use \"·\" middle-dot separators anywhere in the interface.",
+      "**Don't** bring back the discarded look: a centred rounded card with soft shadow, pill badges, or emoji.",
+      "**Don't** introduce a second accent colour or use blue as decoration.",
+      "**Don't** add eyebrows or kickers above titles.",
+      "**Don't** add motion beyond the choice confirmation and the existing state transitions: no page transitions, entrance flourishes or eased stroke reveals."
+    ]
+  }
+}

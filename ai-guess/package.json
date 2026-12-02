@@ -1,0 +1,35 @@
+{
+  "name": "ai-guess",
+  "version": "1.0.0",
+  "description": "Source-blind Annotator participant runner using Pi Agent Core and OpenRouter",
+  "scripts": {
+    "start": "tsx src/cli.ts",
+    "dry-run": "tsx src/cli.ts --dry-run",
+    "tui": "tsx src/cli.ts --tui",
+    "tui:demo": "tsx src/cli.ts --tui --dry-run --trials 2",
+    "preview": "tsx src/preview.ts",
+    "check": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "engines": {
+    "node": ">=22.16.0"
+  },
+  "dependencies": {
+    "@earendil-works/pi-agent-core": "1.5.2",
+    "@earendil-works/pi-ai": "1.5.2",
+    "@earendil-works/pi-tui": "1.5.2",
+    "@google/genai": "2.21.0",
+    "@napi-rs/canvas": "1.1.1",
+    "esbuild": "0.28.2",
+    "svelte": "5.57.3"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.6",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2"
+  }
+}

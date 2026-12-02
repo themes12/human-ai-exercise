@@ -1,0 +1,17 @@
+{
+  "models": [
+    { "id": "qwen/qwen3.8-27b" },
+    { "id": "google/gemma-4-31b-it" },
+    { "id": "google/gemini-3.8-flash" },
+    { "id": "openai/gpt-6-luna", "temperature": null }
+  ],
+  "temperature": 0,
+  "maxTokens": 4096,
+  "thinkingLevel": "low",
+  "timeoutMs": 120000,
+  "maxRequests": 1500,
+  "maxTurnsPerTrial": 40,
+  "maxCostUsd": 5,
+  "history": "session-text-latest-image",
+  "provider": { "allow_fallbacks": false, "require_parameters": true }
+}

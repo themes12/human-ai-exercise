@@ -1,0 +1,23 @@
+{
+  "models": [
+    {
+      "id": "vertex/gemini-3.8-flash",
+      "vertex": {
+        "project": "project-63d55586-f752-4499-bd4",
+        "location": "global"
+      }
+    }
+  ],
+  "temperature": 0,
+  "maxTokens": 65536,
+  "thinkingLevel": "medium",
+  "timeoutMs": 120000,
+  "maxRequests": 1500,
+  "maxTurnsPerTrial": 40,
+  "maxCostUsd": 8,
+  "history": "session-text-latest-image",
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true
+  }
+}

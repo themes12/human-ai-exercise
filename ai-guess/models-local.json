@@ -1,0 +1,39 @@
+{
+  "models": [
+    {
+      "id": "qwen/qwen3.8-27b",
+      "endpoint": {
+        "baseUrl": "http://hooh.jaist.ac.jp:8000/v1",
+        "model": "nvidia/Qwen3.8-27B-NVFP4",
+        "maxTokens": 32768
+      }
+    },
+    {
+      "id": "google/gemma-4-31b-it",
+      "endpoint": {
+        "baseUrl": "http://hooh.jaist.ac.jp:8000/v1",
+        "model": "nvidia/gemma-4-31B-it-NVFP4",
+        "maxTokens": 32768
+      }
+    },
+    {
+      "id": "google/gemini-3.8-flash"
+    },
+    {
+      "id": "openai/gpt-6-luna",
+      "temperature": null
+    }
+  ],
+  "temperature": 0,
+  "maxTokens": 32768,
+  "thinkingLevel": "medium",
+  "timeoutMs": 120000,
+  "maxRequests": 1500,
+  "maxTurnsPerTrial": 40,
+  "maxCostUsd": 8,
+  "history": "session-text-latest-image",
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true
+  }
+}

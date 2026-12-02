@@ -1,0 +1,131 @@
+{
+  "model": "qwen/qwen3.8-27b",
+  "stream": true,
+  "stream_options": {
+    "include_usage": true
+  },
+  "store": false,
+  "max_completion_tokens": 4096,
+  "temperature": 0,
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "observe",
+        "description": "Look at the current drawing and available actions. Does not reveal more ink.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {},
+          "required": []
+        },
+        "strict": false
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "submit_guess",
+        "description": "Guess the English word once at this checkpoint. A wrong guess automatically reveals 10% more.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "observation_id": {
+              "type": "string"
+            },
+            "answer": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "observation_id",
+            "answer"
+          ]
+        },
+        "strict": false
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "show_more",
+        "description": "Reveal the next 10% without guessing. Available below 100% only.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "observation_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "observation_id"
+          ]
+        },
+        "strict": false
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "give_up",
+        "description": "End guessing without an answer. Available at 100% only.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "observation_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "observation_id"
+          ]
+        },
+        "strict": false
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "judge_source",
+        "description": "After guessing ends, judge the full drawing as human or ai. Advances to the next trial.",
+        "parameters": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "observation_id": {
+              "type": "string"
+            },
+            "source": {
+              "type": "string",
+              "enum": [
+                "human",
+                "ai"
+              ]
+            }
+          },
+          "required": [
+            "observation_id",
+            "source"
+          ]
+        },
+        "strict": false
+      }
+    }
+  ],
+  "reasoning": {
+    "effort": "low"
+  },
+  "tool_choice": "required",
+  "parallel_tool_calls": false,
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true
+  },
+  "usage": {
+    "include": true
+  }
+}

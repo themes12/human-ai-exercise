@@ -1,0 +1,24 @@
+{
+  "models": [
+    {
+      "id": "google/gemma-4-31b-it",
+      "endpoint": {
+        "baseUrl": "http://hooh.jaist.ac.jp:8000/v1",
+        "model": "nvidia/gemma-4-31B-it-NVFP4",
+        "maxTokens": 65536
+      }
+    }
+  ],
+  "temperature": 0,
+  "maxTokens": 65536,
+  "thinkingLevel": "medium",
+  "timeoutMs": 120000,
+  "maxRequests": 1500,
+  "maxTurnsPerTrial": 40,
+  "maxCostUsd": 8,
+  "history": "session-text-latest-image",
+  "provider": {
+    "allow_fallbacks": false,
+    "require_parameters": true
+  }
+}

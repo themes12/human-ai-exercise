@@ -1,0 +1,7 @@
+node_modules/
+.generated/
+results/
+previews/
+.env
+.env.*
+!.env.example
