@@ -60,7 +60,7 @@ def main():
         'is added to the right/bottom to make dimensions even for H.264 compatibility.\n'
         'All videos were fully decoded and their durations verified against the source GIFs.\n'
         'manifest.json lists each file, duration, dimensions, and SHA-256 checksum.\n',encoding='utf-8')
-    archive=BASE/'quickdraw-v2-with-dragon-mp4.zip'
+    archive=BASE/'CrossDraw_ai_mp4.zip'
     with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
         for file in sorted(OUT.rglob('*')):
             if file.is_file():z.write(file,OUT.name+'/'+file.relative_to(OUT).as_posix())

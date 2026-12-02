@@ -73,7 +73,7 @@ if v2:
 if combined:
     readme=(root/'README.txt').read_text(encoding='utf-8').replace('Contains Dragon and the 29 requested words, with 5 pages for each drawing.','Contains the 29 redrawn v2 words (145 pages) and the original Dragon (5 pages).\nDataset ID: quickdraw-v2-with-dragon.')
     (root/'README.txt').write_text(readme,encoding='utf-8')
-out=root.parent/('quickdraw-v2-with-dragon.zip' if combined else 'quickdraw-v2.zip' if v2 else 'quickdraw-all-with-dragon.zip')
+out=root.parent/('CrossDraw_ai.zip' if combined else 'quickdraw-v2.zip' if v2 else 'quickdraw-all-with-dragon.zip')
 with zipfile.ZipFile(out,'w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
     for p in sorted(root.rglob('*')):
         if p.is_file() and p.name not in ['progress.json','error.json']:

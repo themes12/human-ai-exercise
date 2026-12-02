@@ -30,7 +30,7 @@ npm run data
 
 ตอนนี้ใช้ชุด `quickdraw-v2-with-dragon`: AI v2 จำนวน 145 รูป + Dragon เดิม 5 รูป และรูปคนเดิม 150 รูป รวม 300 รูป
 สคริปต์อ่าน manifest แล้วตัดท้าย ` v2` ออกจากชื่อคำเพื่อจับคู่กับรูปคน โดย variant ยังอิงหน้า 1–5
-หากย้ายโปรเจกต์ ให้แตก `quickdraw-v2-with-dragon.zip` ไว้ใน `../exports/` แล้วรัน `npm run data` และ `npm run dev` (หรือ `npm run build` สำหรับ production)
+หากต้องการสร้างข้อมูลชุดนี้ซ้ำ ให้แตก `CrossDraw_ai.zip` และ `CrossDraw_human.zip` ลงใน `../exports/` โดยคงชื่อโฟลเดอร์ภายใน ZIP แล้วรัน `npm run data` จาก `annotate-app/` [ดาวน์โหลด ZIP ต้นทางทั้งสองจาก README หลัก](../README.md#ชุดข้อมูลที่ใช้ทดลอง)
 
 ข้อมูลแต่ละคนอยู่ที่ `annotationDatasets/{datasetId}/participants/{หมายเลข}` แอปบันทึกเมื่อเปิดภาพเพิ่ม ส่งคำตอบ หรือเลือกผู้วาด
 เมื่อเปิดแอปจากเบราว์เซอร์และ URL เดิม แอปจะนำเข้าคำตอบเก่าของชุดทดลองนี้เฉพาะหมายเลขที่ยังไม่มีเอกสารใน Firestore โดยเก็บสำเนาเดิมในเบราว์เซอร์ไว้
