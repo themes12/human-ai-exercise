@@ -1,5 +1,5 @@
 ---
-name: ทายภาพวาด (annotate-app)
+name: Annotator (annotate-app)
 description: A one-question-at-a-time research questionnaire on a white page, at survey-tool craft.
 colors:
   accent: "#2563eb"
@@ -141,7 +141,7 @@ components:
     height: "4px"
 ---
 
-# Design System: ทายภาพวาด (annotate-app)
+# Design System: Annotator (annotate-app)
 
 ## Overview
 

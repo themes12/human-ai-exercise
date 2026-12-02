@@ -5,7 +5,7 @@ primary_target: "annotate-app/src/App.svelte"
 related_targets: ["annotate-app/src/lib/Trial.svelte","annotate-app/src/lib/Login.svelte","annotate-app/src/lib/Done.svelte","annotate-app/src/lib/Admin.svelte","annotate-app/src/app.css"]
 ---
 
-# Surface: ทายภาพวาด annotation app (annotate-app)
+# Surface: Annotator (annotate-app)
 
 Mode: Operate. Screens: participant login, trial (guess → human/AI), done; organizer summary at `#admin`.
 Audience/task: five participants take turns on one laptop in a bright room. Each sees 60 drawings in 10% checkpoints: one English guess per checkpoint (a wrong guess opens the next one), then a human/AI judgment. The organizer exports the results.

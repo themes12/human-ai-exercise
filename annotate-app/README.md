@@ -1,75 +1,73 @@
-# ทายภาพวาด — annotation app
+# Annotator
 
-Svelte 5 + Vite บันทึกคำตอบและความคืบหน้าของผู้เข้าร่วมใน Cloud Firestore ของโปรเจกต์ `human-ai-exercise`
+Annotator is the Svelte 5 and Vite app for human participants. It saves responses and progress in Cloud Firestore in the `human-ai-exercise` project.
 
-## ตั้งค่า Firebase ก่อนใช้งาน
+## Firebase setup
 
-1. ใน Firebase Console ของโปรเจกต์ เปิด Cloud Firestore ฐานข้อมูล `(default)` ที่รองรับ Firestore Native API
-2. ใน Authentication → Sign-in method เปิด Anonymous
-3. ผู้เข้าร่วมกรอกหมายเลข 1–5 แอปเชื่อมต่อ Firebase แบบ anonymous และอ่านหรือบันทึกตามหมายเลข คนที่ใช้หมายเลขเดียวกันจะเปิดและแก้ไขข้อมูลชุดเดียวกันได้
-4. ใช้กฎใน `firestore.rules` กับฐานข้อมูล หากโปรเจกต์มี Rules สำหรับแอปอื่นอยู่แล้ว ให้ผนวกบล็อก match ของแอปนี้เข้ากับกฎเดิมและตรวจสิทธิ์ที่ซ้อนทับก่อนเผยแพร่ สำหรับฐานข้อมูลที่ใช้เฉพาะแอปนี้ รันจากโฟลเดอร์นี้หลัง `npx firebase-tools login`:
+1. In the Firebase console, create or enable the `(default)` Cloud Firestore database with support for the Firestore Native API.
+2. Enable **Anonymous** under **Authentication → Sign-in method**.
+3. Participants enter a number from 1 to 5. The app signs in anonymously and uses that number to read and save progress. People using the same number can open and edit the same session.
+4. Apply the rules in `firestore.rules`. If other apps share the database, merge the relevant match blocks into the existing rules and review overlapping permissions before deploying. For a database dedicated to this app, run `npx firebase-tools login`, then run the following command from this directory.
 
    ```sh
    npx firebase-tools deploy --only firestore:rules --project human-ai-exercise
    ```
 
-5. สำหรับหน้า `#admin` เปิดจากเครื่องผู้จัดแล้วคัดลอก Device UID ที่แสดง สร้างเอกสาร `annotationOrganizers/{UID}` ใน Firestore (เช่น ฟิลด์ `label` เป็นชื่อเครื่อง) แล้วกด Retry loading ผู้ที่ใช้โปรไฟล์เบราว์เซอร์นั้นจะเข้าหน้าแอดมินและรีเซ็ตคำตอบได้
+5. Open `#admin` on the organizer’s device and copy the displayed device UID. In Firestore, create `annotationOrganizers/{UID}` with a field such as `label` for the device name. Select **Retry loading**. That browser profile can then open the admin page and reset responses.
 
-## รัน
+## Run the app
 
 ```bash
 npm install
 npm run dev
 ```
 
-สร้างไฟล์รูปใหม่จากโฟลเดอร์ `../exports` (ทำไว้แล้ว ไม่ต้องรันซ้ำ เว้นแต่ข้อมูลเปลี่ยน):
+The prepared drawing data is included in the repository. To regenerate it after a source change, extract `CrossDraw_ai.zip` and `CrossDraw_human.zip` into `../exports/`, preserving the directory names inside each ZIP. From `annotate-app/`, run the command below. [Download the source archives](../README.md#experiment-dataset)
 
 ```bash
 npm run data
 ```
 
-ตอนนี้ใช้ชุด `quickdraw-v2-with-dragon`: AI v2 จำนวน 145 รูป + Dragon เดิม 5 รูป และรูปคนเดิม 150 รูป รวม 300 รูป
-สคริปต์อ่าน manifest แล้วตัดท้าย ` v2` ออกจากชื่อคำเพื่อจับคู่กับรูปคน โดย variant ยังอิงหน้า 1–5
-หากต้องการสร้างข้อมูลชุดนี้ซ้ำ ให้แตก `CrossDraw_ai.zip` และ `CrossDraw_human.zip` ลงใน `../exports/` โดยคงชื่อโฟลเดอร์ภายใน ZIP แล้วรัน `npm run data` จาก `annotate-app/` [ดาวน์โหลด ZIP ต้นทางทั้งสองจาก README หลัก](../README.md#ชุดข้อมูลที่ใช้ทดลอง)
+The dataset ID is `quickdraw-v2-with-dragon`. It contains 145 revised AI drawings, the five original Dragon drawings, and 150 human drawings. The build script reads the AI manifest and strips the trailing ` v2` from word labels to match them with the human drawings. Pages 1 through 5 determine the variants.
 
-ข้อมูลแต่ละคนอยู่ที่ `annotationDatasets/{datasetId}/participants/{หมายเลข}` แอปบันทึกเมื่อเปิดภาพเพิ่ม ส่งคำตอบ หรือเลือกผู้วาด
-เมื่อเปิดแอปจากเบราว์เซอร์และ URL เดิม แอปจะนำเข้าคำตอบเก่าของชุดทดลองนี้เฉพาะหมายเลขที่ยังไม่มีเอกสารใน Firestore โดยเก็บสำเนาเดิมในเบราว์เซอร์ไว้
-การล้างข้อมูลรายคนจากหน้าแอดมินจะล้างคำตอบบนคลาวด์และทิ้งเครื่องหมายไว้เพื่อกันการนำเข้าซ้ำ
-CSV และ JSON ผลการทดลองระบุ `datasetId` ไว้ด้วย
+The app saves progress when a participant reveals more ink, submits a guess, or identifies the artist. Each participant has a Firestore document at `annotationDatasets/{datasetId}/participants/{number}`. On the same browser and URL, the app imports an older local session if the participant has no Firestore document and keeps the browser copy. An admin reset clears the cloud responses and leaves a marker that prevents another import. Both CSV and JSON exports include the dataset ID.
 
-## การแจกรูป
+## Trial assignment
 
-- 30 คำ (นาม 10 / กริยา 10 / คุณศัพท์ 10) แต่ละคำมีรูปคนวาด 5 รูป และ AI วาด 5 รูป = 300 รูป
-- ผู้ใช้ N ได้รูปที่ N ของทุกคำ ทั้งจากคนและ AI → คนละ 60 รูป ไม่มีรูปซ้ำกันระหว่างผู้ใช้
-- ครึ่งแรก (30 รูป) เห็นทุกคำครั้งแรก ครึ่งหลังเห็นคำเดิมอีกครั้งจากอีกแหล่ง ลำดับสุ่มแบบคงที่ต่อผู้ใช้
-- ครึ่งหนึ่งของคำจะเห็นรูปคนวาดก่อน อีกครึ่งเห็นรูป AI ก่อน
+- Each of the 30 words has five human drawings and five AI drawings. The words comprise 10 nouns, 10 verbs, and 10 adjectives.
+- Participant N sees variant N of every word from each source, for 60 trials. Each participant sees a different set of drawings.
+- Every word appears once in the first 30 trials and returns in the second half with a drawing from the other source. A seed fixes the order for each participant.
+- Half of the words appear first as human drawings and half as AI drawings.
 
-## ข้อมูลรูป (`scripts/build-data.mjs`)
+## Drawing sources
 
-| แหล่ง | ไฟล์ | variant |
-|---|---|---|
-| AI | `quickdraw-v2-with-dragon/manifest.json` ชี้ไปที่ stroke JSON ของ v2 และ Dragon เดิม | หน้า N |
-| คน (กริยา/คุณศัพท์) | `CrossDraw_human/<Cat>/<N>/<word>*.json` | โฟลเดอร์ N |
-| คน (นาม) | `CrossDraw_human/Nouns/full_simplified_<word>.ndjson` | สุ่ม 5 รูปที่ `recognized: true` จาก 5,000 บรรทัดแรก (seed คงที่) |
+The paths used by `scripts/build-data.mjs` are relative to `../exports/`.
 
-ทุกรูปผ่านขั้นตอนเดียวกัน: ย้ายมุมซ้ายบน, ย่อด้านยาวเป็น 255, ลดจุดด้วย RDP epsilon 2 (แบบเดียวกับ QuickDraw simplified)
-เพื่อไม่ให้ดูออกจากความละเอียดของเส้น (ถ้าไม่ลด AI มีเฉลี่ย ~390 จุด/รูป ส่วนคน ~69) ใช้ `npm run data -- --no-simplify` ถ้าไม่ต้องการ
+| Source | Input | Variant selection |
+| --- | --- | --- |
+| AI | `quickdraw-v2-with-dragon/manifest.json` lists the stroke files for the revised set and the original Dragon. | Page N |
+| Human verbs and adjectives | `CrossDraw_human/<category>/<N>/<word>*.json` | Folder N |
+| Human nouns | `CrossDraw_human/Nouns/full_simplified_<word>.ndjson` | A fixed seed selects five recognized drawings from the first 5,000 lines. |
 
-ความคืบหน้า 10% วัดจาก **ความยาวเส้น** ตามลำดับที่วาด ไม่ใช่เวลา (เวลาอาจบอกได้ว่าใครวาด)
+For every drawing, the build script moves the drawing to the top-left, scales the longest side to 255, and simplifies the strokes using Ramer–Douglas–Peucker with an epsilon of 2, as in the simplified Quick, Draw! format. Before simplification, AI drawings average about 390 points and human drawings about 69. Simplifying both helps keep point density from revealing who drew them. To keep all points, run `npm run data -- --no-simplify`.
 
-## ข้อมูลที่เก็บ (ต่อรูป)
+Each 10% reveal measures cumulative **stroke length** in drawing order. Timing can give away the drawing’s source.
 
-`answer` (คำทายสุดท้าย ตัวเล็ก ตัดช่องว่าง), `answerRaw`, `gaveUp`, `correct` (ทายถูกไหม), `answerStep` / `answerPercent` (checkpoint ที่ทายถูก หรือ 100% ถ้าไม่ถูก),
-`attempts` (จำนวนครั้งที่ทาย), `guesses` (ทุกคำที่ทายพร้อม % เช่น "10% cat; 30% swim"),
-`judgedSource` (human/ai), `judgedCorrect`, `occurrence` (ครั้งที่ 1 หรือ 2 ที่เห็นคำนี้), เวลาแต่ละขั้น
+## Data recorded for each drawing
 
-## ผู้จัด: ดูผลและ export
+| Fields | Meaning |
+| --- | --- |
+| `answer`, `answerRaw`, `gaveUp`, `correct` | The normalized final guess, the original entry, whether the participant gave up, and whether the guess was correct. Normalization trims whitespace and lowercases the answer. |
+| `answerStep`, `answerPercent` | The checkpoint and percentage visible at the correct guess. An unsuccessful trial records the final checkpoint at 100%. |
+| `attempts`, `guesses` | The number of guesses and each guess with the percentage visible. For example, a participant might guess “cat” at 10% and “swim” at 30%. |
+| `judgedSource`, `judgedCorrect`, `occurrence` | The selected artist (`human` or `ai`), whether that choice was correct, and whether this was the first or second appearance of the word. The app also records timing for each phase. |
 
-เปิด `http://localhost:5180/#admin` (หน้านี้ไม่มีลิงก์จากหน้าของผู้ทาย เพราะทุกคนใช้คอมเครื่องเดียวกัน)
-มีสรุปรายคน, CSV รายคน, CSV/JSON รวมทุกคน และปุ่มลบข้อมูลรายคน — ไฟล์ export มีคำเฉลย (`word`) อย่าเปิดให้ผู้ทายเห็น
+## Organizer review and exports
 
-## กติกาคำตอบ
+Open the app’s `#admin` route, for example `http://localhost:5180/#admin` when running on port 5180. Participants and organizers share a computer, so the participant screens omit the admin link. Organizers can review summaries, export a participant’s CSV, export everyone’s records as CSV or JSON, and reset an individual participant. The exported `word` field contains the answer key. Keep the exports out of view during trials.
 
-ภาษาอังกฤษเท่านั้น ถ้าพิมพ์ตัวอักษรไทย ปุ่มส่งจะกดไม่ได้และมีข้อความเตือน (กันลืมเปลี่ยนแป้นพิมพ์แล้วเสียสิทธิ์ทายของ checkpoint นั้น)
+## Guessing rules
 
-ทายได้ checkpoint ละ 1 ครั้ง: ทายผิดจะเปิดรูปเพิ่ม 10% แล้วทายใหม่ได้ ทายถูก หรือทายผิดตอน 100% แล้วจะเห็นรูปเต็มและไปถามว่าคนหรือ AI วาด กด "Show more" เพื่อข้ามไป checkpoint ถัดไปโดยไม่ทายก็ได้
+Participants guess in English. If the entry contains Thai characters, the app displays a warning and disables submission so a keyboard-layout mistake cannot use up the guess.
+
+Each checkpoint allows one guess. An incorrect guess reveals another 10% of the drawing. A correct guess, or a final incorrect guess at 100%, reveals the full drawing and opens the artist question. Participants can also select **Show more** to skip a checkpoint without guessing.

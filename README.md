@@ -1,17 +1,17 @@
-# CrossDraw · การทดลองทายภาพวาดของคนและ AI
+# CrossDraw · How people and AI recognize drawings
 
-คนและโมเดล AI ดูภาพวาดที่ค่อย ๆ เผยเส้นครั้งละ 10% แล้วทายเป็นภาษาอังกฤษว่าภาพนั้นคืออะไร เมื่อเห็นภาพเต็ม ผู้ทายจะตัดสินอีกครั้งว่าคนหรือ AI เป็นผู้วาด การทดลองจึงเปรียบเทียบได้ทั้งความแม่นยำในการทายคำและปริมาณเส้นที่ต้องเห็นก่อนทายถูก
+How much of a drawing do you need to see before you can name it? Human participants and AI models see the strokes appear in 10% increments and guess the word in English. Once the full drawing is visible, they decide whether a person or an AI drew it. We compare which words they recognize, how much ink they need for a correct guess, and how often they identify the artist correctly.
 
-## แอปในโปรเจกต์
+## Applications
 
-| แอป | ใช้ทำอะไร |
+| Application | Role in the experiment |
 | --- | --- |
-| [CrossDraw](laleng-canvas/README.md) | กระดานวาดภาพสำหรับสร้างโจทย์ เก็บลำดับเส้น พิกัด และเวลาที่วาด แล้วส่งออกข้อมูลเส้นเพื่อนำไปเผยภาพซ้ำตามลำดับเดิม |
-| [Annotator](annotate-app/README.md) | เว็บสำหรับผู้เข้าร่วมทดลอง แต่ละคนทาย 60 ภาพ บันทึกคำตอบ จังหวะที่ทาย และคำตัดสินว่าใครวาดลงใน Firestore ผู้จัดเปิดหน้าสรุปเพื่อส่งออกผลได้ |
-| [AI Guess](ai-guess/README.md) | โปรแกรมสำหรับให้โมเดลทำการทดลองเดียวกับคน เลือกหมายเลขผู้เข้าร่วมเพื่อให้โมเดลเห็นภาพชุดเดียวกันในลำดับเดียวกัน แล้วเก็บคำตอบรายภาพไว้เปรียบเทียบ |
+| [CrossDraw](laleng-canvas/README.md) | The drawing canvas records stroke order, coordinates, and timing. It exports the strokes so a drawing can be revealed in its original sequence. |
+| [Annotator](annotate-app/README.md) | Each human participant guesses 60 drawings. The web app saves each guess, the percentage visible, and the participant’s judgment about who drew it in Firestore. Organizers can review and export the results. |
+| [AI Guess](ai-guess/README.md) | The runner gives a model the same drawings, in the same order, as the selected human participant. It records the model’s answers for a trial-by-trial comparison. |
 
-## ชุดข้อมูลที่ใช้ทดลอง
+## Experiment dataset
 
-ทั้ง Annotator และ AI Guess อ่าน `annotate-app/src/data/drawings.json` ที่มีอยู่แล้วใน repo ชุดนี้มี 30 คำ แบ่งเป็นคำนาม คำกริยา และคำคุณศัพท์อย่างละ 10 คำ แต่ละคำมีภาพคนวาด 5 ภาพและ AI วาด 5 ภาพ รวม 300 ภาพ [ดาวน์โหลดชุดข้อมูลพร้อมรัน (ZIP)](https://github.com/themes12/human-ai-exercise/releases/download/v1.0.0/annotator-dataset.zip)
+Annotator and AI Guess both read `annotate-app/src/data/drawings.json`, which is included in the repository. The dataset covers 30 words across three categories, with 10 nouns, 10 verbs, and 10 adjectives. Each word has five human drawings and five AI drawings, for a total of 300. [Download the ready-to-use dataset (ZIP)](https://github.com/themes12/human-ai-exercise/releases/download/v1.0.0/annotator-dataset.zip)
 
-หากต้องการสร้าง `drawings.json` ซ้ำ ให้แตก ZIP ต้นทางทั้งสองลงใน `exports/` ที่ราก repo แล้วรัน `npm run data` จาก `annotate-app/` [ภาพคนวาด (CrossDraw_human.zip)](https://github.com/themes12/human-ai-exercise/releases/download/v1.0.0/CrossDraw_human.zip) · [ภาพ AI วาด (CrossDraw_ai.zip)](https://github.com/themes12/human-ai-exercise/releases/download/v1.0.0/CrossDraw_ai.zip)
+To rebuild `drawings.json`, extract both source archives into `exports/` at the repository root, then run `npm run data` from `annotate-app/`. [Human drawings (ZIP)](https://github.com/themes12/human-ai-exercise/releases/download/v1.0.0/CrossDraw_human.zip) · [AI drawings (ZIP)](https://github.com/themes12/human-ai-exercise/releases/download/v1.0.0/CrossDraw_ai.zip)

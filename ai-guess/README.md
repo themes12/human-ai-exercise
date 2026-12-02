@@ -1,196 +1,196 @@
 # AI Guess
 
-ให้ LLM บน OpenRouter เป็นผู้ทดลองใน Annotator: ดูภาพทีละ checkpoint 10%, ทายคำภาษาอังกฤษ และตัดสินว่าคนหรือ AI วาด ใช้ **Pi Agent Core** (`@earendil-works/pi-agent-core`) โดยมีเฉพาะเครื่องมือของการทดลอง ไม่มี shell, browser, filesystem tool หรือเครื่องมืออ่านเฉลยให้โมเดล
+AI Guess runs a language model as an Annotator participant. The model sees a drawing in 10% increments, guesses its English name, and decides whether a human or an AI drew it. Pi Agent Core (`@earendil-works/pi-agent-core`) gives the model access only to the experiment tools. It has no shell, browser, filesystem access, or tool for looking up answers.
 
-ทุกไฟล์ของ runner, config, preview และผลอยู่ใน `ai-guess/` ไม่มีการแก้ไฟล์หรือข้อมูลผู้ทดลองคนใน `annotate-app/` และไม่ต้องเปิดเว็บ Annotator ระหว่างรัน
+The runner, configuration, previews, and results live in `ai-guess/`. The runner reads the Annotator source directly and uses its own storage, so the Annotator website can stay closed and human participants’ records stay intact.
 
-## TUI แบบ real-time
+## Live terminal dashboard
 
-รันใน PowerShell / Windows Terminal จะเปิด dashboard อัตโนมัติ หรือใช้คำสั่งต่อไปนี้เพื่อระบุ TUI ชัดเจน:
+The dashboard opens automatically in an interactive PowerShell or Windows Terminal session. Use these commands to request it explicitly.
 
 ```powershell
-# ทดลองหน้าจอได้ทันที ไม่ต้องมี key และไม่เรียก API
+# Try the dashboard with a local mock model
 npm run tui:demo
 
-# รันโมเดลจริง หลังตั้ง OPENROUTER_API_KEY
+# Run a live model after setting OPENROUTER_API_KEY
 npm run tui -- --model qwen/qwen3.8-27b --participant 1
 
-# ทั้งสี่โมเดล ห้าลำดับต่อโมเดล ทำงานพร้อมกัน 4 sessions
+# Run all four models on all five participant orders, four sessions at a time
 npm run tui -- --model all --participant all --concurrency 4
 ```
 
-หน้าจอแสดงโมเดล/participant/session ในคิว, trial ที่ทำเสร็จ, checkpoint และขั้นทายคำ/ตัดสินผู้วาด, คำทายล่าสุดพร้อมเปอร์เซ็นต์ที่ทาย, tool call ที่กำลังรับหรือเพิ่งเรียก, tokens รวม/เข้า/ออก, ค่าใช้จ่าย USD, จำนวน request และเวลารอ response พร้อมประวัติ tool calls ที่เลื่อนดูได้ แสดงแค่คำตอบของโมเดล ไม่แสดงเฉลยหรือแหล่งจริงของภาพ
+The dashboard shows the queue of models and participants, completed trials, the current reveal percentage, and whether the model is guessing the word or judging the artist. It displays the latest guess and its percentage, the active or most recent tool call, input/output and total tokens, cost in USD, request count, and response time. Scroll through the tool history to inspect earlier actions. The answer key and the artist’s identity stay hidden.
 
-ข้อมูลภาพ/สถานะและ tool calls อัปเดตตาม event ของ Pi ระหว่างรัน ส่วน tokens/ค่าใช้จ่ายอัปเดตเมื่อได้รับ usage หลังจบแต่ละ response ไม่ประมาณ tokens จากตัวอักษรที่ stream ค่าใช้จ่ายมีป้าย `provider reported`, `estimated`, `reported + estimated` หรือ `mock; no charge` ให้แยกที่มาชัดเจน ตัวเลขเป็นยอดสะสม **ของ session ปัจจุบัน** และต่อจากยอดที่บันทึกไว้เมื่อ resume
+Drawing state and tool calls update as Pi emits events. Token counts and costs update when usage arrives at the end of a response. The cost labels are `provider reported`, `estimated`, `reported + estimated`, and `mock; no charge`. Each session has its own cumulative totals, which resume from its checkpoint.
 
-| ปุ่ม | การทำงาน |
+| Key | Action |
 | --- | --- |
-| `Q` หรือ `Ctrl+C` | หยุด request ปัจจุบัน บันทึก checkpoint และไม่เริ่ม session ถัดไป |
-| `Up` / `Down` | เลื่อนประวัติขึ้น/ลง |
-| `Page Up` / `Page Down` | เลื่อนครั้งละ 8 รายการ |
-| `End` | กลับไปติดตามรายการล่าสุด |
-| `Left` / `Right` / `Tab` | เลือกดูรายละเอียด session อื่นในโหมด parallel |
+| `Q` or `Ctrl+C` | Stop the current requests, save checkpoints, and exit before the next session starts. |
+| `Up` / `Down` | Scroll through the history. |
+| `Page Up` / `Page Down` | Scroll eight entries at a time. |
+| `End` | Follow the latest entry. |
+| `Left` / `Right` / `Tab` | Switch between sessions running in parallel. |
 
-## รันหลาย sessions พร้อมกัน
+## Run sessions in parallel
 
-ค่าเริ่มต้น `--concurrency 4` รัน independent sessions พร้อมกันไม่เกินสี่งาน (หนึ่ง session = หนึ่งโมเดล × หนึ่ง participant, 60 trials) คิว `--model all --participant all` มี 20 sessions โดยเริ่มสี่โมเดลของ participant 1 พร้อมกันก่อน แล้วเติมงานที่เหลือเมื่อมีช่องว่าง ปรับได้ตั้งแต่ 1–20:
+The default `--concurrency 4` runs up to four independent sessions at once. Each session pairs one model with one participant’s 60-trial order. With `--model all --participant all`, the queue holds 20 sessions. It starts all four models on participant 1 and fills each slot as it opens. Set concurrency from 1 to 20.
 
 ```powershell
 npm run tui -- --model all --participant all --concurrency 4
-# เพิ่มเป็น 8 ถ้า provider/account รองรับจำนวน request พร้อมกันได้
+# Use eight slots if the provider and account support that many concurrent requests
 npm run tui -- --model all --participant all --concurrency 8
-# กลับเป็นลำดับเดียว
+# Run sessions sequentially
 npm run tui -- --model all --participant all --concurrency 1
-# ทดสอบคิว parallel โดยไม่เรียก API
+# Exercise the parallel queue with local mock responses
 npm run tui -- --dry-run --model all --participant all --trials 2 --concurrency 4
 ```
 
-TUI แสดง running sessions พร้อม checkpoint ของแต่ละงาน, จำนวนงานที่รอ/จบ/ล้มเหลว และยอด tokens/ค่าใช้จ่ายรวม เลือก session ด้วยลูกศรซ้าย/ขวาหรือ Tab เพื่อดูคำทาย, tool calls, ค่าใช้จ่าย และประวัติของงานนั้น รายละเอียดจะไม่กระโดดตาม event ของงานอื่น
+The dashboard lists active sessions and their checkpoints, counts queued, completed, and failed sessions, and totals token usage and cost. Use the arrow keys or Tab to select a session and inspect its guesses, tool calls, costs, and history. Events from other sessions leave the selection in place.
 
-**ภายในแต่ละ session ยังคงทำ trials และ checkpoints ตามลำดับ** เพราะโมเดลมีความจำจากภาพก่อนหน้า การแยกแต่ละ trial ไปทายพร้อมกันจะเปลี่ยนเงื่อนไขการทดลอง Storage, transcript, API context และผลลัพธ์แยกกันสำหรับทุก session รวมถึงงานของ participant หมายเลขเดียวกันในคนละโมเดล ไม่มีการส่งคำทายของ session อื่นเข้า context
+**Trials and checkpoints run in order within each session.** The model remembers earlier drawings, so parallelizing trials would change the experiment. Each session has its own storage, transcript, model context, and output, even when different models use the same participant number. Each model sees only guesses made in its own session.
 
-กด Q / Ctrl+C จะหยุดและบันทึก **ทุกงานที่กำลังทำ** และไม่เริ่มงานที่รอ งานที่เจอ API error จะถูกเก็บเป็น error ส่วนงานอื่นทำต่อได้ ค่าใช้จ่ายจำกัด $5 เป็น **ต่อ session** ตาม config เดิม การเพิ่ม concurrency ไม่ลดจำนวน request และทำให้เกิดค่าใช้จ่ายพร้อมกันเร็วขึ้น หากเจอ rate limit ให้ลด `--concurrency` ไม่มีการ retry อัตโนมัติ
+Press `Q` or `Ctrl+C` to stop and save all active sessions and leave the queued sessions unstarted. An API error marks that session as failed while the others continue. The default $5 budget applies per session. Increasing concurrency sends the same number of requests and can incur charges simultaneously. Reduce concurrency if the provider rate-limits requests. The runner does not retry automatically.
 
-การอัปเดต runner เปลี่ยน harness hash ตามเดิม จึงไม่ resume checkpoint ของเวอร์ชันก่อนเพิ่ม parallel โดยข้ามการตรวจเงื่อนไข เริ่ม run ใหม่สำหรับเวอร์ชันนี้ และเก็บผลเดิมไว้ได้
+Adding parallel execution changed the harness hash. Start a new run for this version and keep the earlier results. The resume check enforces the original experimental conditions.
 
-TUI ปรับตามขนาด terminal; แนะนำอย่างน้อย 80 × 24 ตัวอักษร ที่ 40 × 12 จะลดพื้นที่ประวัติเพื่อเก็บ metrics หลักไว้ หน้าจอสุดท้ายค้างใน scrollback หลังจบ และคืน raw mode/cursor ให้ terminal ตามปกติ `npm start -- --resume '<output directory>'` เปิด TUI ได้เหมือนการเริ่ม run ใหม่
+A terminal at least 80 columns by 24 rows leaves room for the event history. At 40 by 12, the dashboard shortens the history to keep the metrics visible. On exit, the final screen stays in scrollback and the runner restores the cursor and terminal mode. Resuming with `npm start -- --resume '<output directory>'` also opens the dashboard in an interactive terminal.
 
-หาก pipe/redirect output จะใช้ข้อความธรรมดาอัตโนมัติ หรือระบุ `--no-tui` เองได้ `--tui` ต้องมี stdin/stdout เป็น interactive terminal สำหรับ demo มี `--demo-delay 500` เพื่อชะลอ mock response ให้อ่านทัน (0–5000 ms, เฉพาะ dry run) TUI dry run ใช้ค่าเริ่มต้น 250 ms ต่อ response
+Piped or redirected output uses plain text. Use `--no-tui` to select it explicitly. For `--tui`, both stdin and stdout must be interactive. In a dry run, `--demo-delay 500` sets a 500 ms delay per mock response. The accepted range is 0–5,000 ms and the dashboard default is 250 ms.
 
-## เริ่มใช้งาน (PowerShell)
+## Get started in PowerShell
 
-ต้องมี Node.js 22.16+ และ `../annotate-app/src/` จากโปรเจกต์นี้
+You need Node.js 22.16 or later and the sibling `annotate-app/src/` directory. Start at the repository root.
 
 ```powershell
-Set-Location 'C:\Users\themes\Documents\ChatGPT\Human AI Excercise\ai-guess'
+Set-Location .\ai-guess
 npm ci
 npm run dry-run -- --trials 2
 ```
 
-Dry run ใช้ mock HTTP/SSE ผ่านตัว serialize request และอ่าน response จริงของ Pi แต่ **ไม่ส่ง network request ไม่ใช้ API key และไม่เสียเงิน** โมเดลจำลองส่งคำทายตัวอย่าง `example` ที่ 30%, เปิดภาพต่อจนถึง 100%, ยอมแพ้ แล้วเลือก human ทุกภาพ ผลมี `dryRun: true` และอยู่ใต้ `results/dry-run/` จึงไม่ใช่คะแนนของโมเดลจริง
+The dry run exercises Pi’s request serialization and response parsing through a local mock HTTP/SSE transport. It needs no API key and incurs no charges. For each drawing, the mock guesses `example` at 30%, reveals the rest, gives up at 100%, and identifies the artist as human. Outputs carry `dryRun: true` and go under `results/dry-run/`.
 
-ตั้ง key ใน environment ของ terminal หรือคัดลอก `.env.example` เป็น `.env` แล้วใส่ key ที่นั่น (ห้ามใช้ทั้งสองวิธีพร้อมค่าต่างกัน):
+For a live run, set the key in the terminal environment or copy `.env.example` to `.env` and set it there. If both are present, their values must agree.
 
 ```powershell
 $env:OPENROUTER_API_KEY = 'your-openrouter-api-key'
 npm start -- --model qwen/qwen3.8-27b --participant 1 --trials 2
 ```
 
-ตัวอย่างข้างบนเป็น smoke test สองภาพ การทดลองเต็มใช้ 60 ภาพต่อ participant:
+The command above is a two-drawing smoke test. A full session has 60 trials per participant.
 
 ```powershell
-# โมเดลเดียว ลำดับเดียวกับผู้ทดลองคนหมายเลข 1
+# Run one model in the same order as human participant 1
 npm start -- --model qwen/qwen3.8-27b --participant 1
 
-# สี่โมเดล แต่ละโมเดลทำห้าลำดับ รวม 300 ภาพ/โมเดล
+# Run all four models on five orders each, totaling 300 drawings per model
 npm start -- --model all --participant all
 
-# ตรวจ catalog ปัจจุบันได้โดยไม่ใช้ key (เรียก public API)
+# Query the public catalog without a key
 npm start -- --list-models
 
-# สร้างภาพตรวจ 10%, 50%, 100% ของ trial แรก
+# Render the first trial at 10%, 50%, and 100%
 npm run preview
 ```
 
-`--model all` อ่านรายการใน `models.json` ซึ่งตั้งไว้เป็น Qwen3.8 27B, Gemma 4 **31B**, Gemini 3.8 Flash และ GPT-6 Luna หากต้องการ Gemma 4 26B A4B ให้เปลี่ยน ID เป็น `google/gemma-4-26b-a4b-it` ก่อนเริ่มชุดทดลองใหม่
+`--model all` reads `models.json`, which selects Qwen3.8 27B, Gemma 4 **31B**, Gemini 3.8 Flash, and GPT-6 Luna. To use Gemma 4 26B A4B, change the model ID to `google/gemma-4-26b-a4b-it` before starting a new experiment.
 
-## กติกาและภาพที่โมเดลเห็น
+## Trial rules and model inputs
 
-`src/annotator.ts` bundle ไฟล์จริงของ Annotator ด้วย esbuild และ Svelte server compiler: `session.svelte.ts`, `plan.ts`, `render.ts` และ dataset เดิม เปลี่ยนเฉพาะ browser storage เป็น storage ในหน่วยความจำของ runner เพื่อให้ไม่แตะ localStorage ของคน ไม่ได้เขียนสำเนากติกาการให้คะแนนขึ้นใหม่
+`src/annotator.ts` bundles Annotator’s `session.svelte.ts`, `plan.ts`, `render.ts`, and dataset with esbuild and the Svelte server compiler. The runner uses the same scoring code as the human app and substitutes in-memory storage for the participant’s browser storage.
 
-ภาพ PNG 400 × 400 ใช้ `prepare`/`drawPartial` เดิม อ่านขนาด, padding, ความหนาเส้น และสี `--ink` จาก Annotator จริง พื้นหลังขาว ไม่มีชื่อภาพ/ชื่อไฟล์/metadata เฉลย ส่งเป็น image content ให้ Pi แปลงเป็น `image_url` แบบ data URL ไปยัง OpenRouter ภาพเป็นภาพนิ่งเมื่อเปิดถึง checkpoint แล้ว ไม่มี animation หรือเวลาปากกาจากต้นฉบับ
+Each observation is a static 400 × 400 PNG on white. The runner calls Annotator’s `prepare` and `drawPartial` and reads its dimensions, padding, line width, and `--ink` color. Pi sends the image to OpenRouter as an `image_url` data URL. The model sees the drawing at the current checkpoint. The image contains no filename, title, answer metadata, animation, or original pen timing.
 
-| Tool | กติกา |
+| Tool | Behavior |
 | --- | --- |
-| `observe()` | ดูภาพและสถานะปัจจุบันซ้ำ ไม่เปิดเส้นเพิ่ม |
-| `submit_guess({observation_id, answer})` | ทายได้หนึ่งครั้งต่อ checkpoint; ผิดเปิดเพิ่ม 10%; ถูกหรือทายผิดที่ 100% ไปขั้นตัดสินผู้วาด |
-| `show_more({observation_id})` | เปิดเพิ่ม 10% โดยไม่ทาย ใช้ได้ก่อน 100% |
-| `give_up({observation_id})` | ใช้ได้เมื่อ 100% เท่านั้น |
-| `judge_source({observation_id, source})` | เลือก `human`/`ai` หลังจบการทาย แล้วไปภาพถัดไปทันที |
+| `observe()` | View the current image and state again at the same reveal percentage. |
+| `submit_guess({observation_id, answer})` | Submit one guess per checkpoint. An incorrect guess reveals another 10%. A correct guess or a final incorrect guess at 100% opens the artist question. |
+| `show_more({observation_id})` | Reveal the next 10% without guessing. Available before 100%. |
+| `give_up({observation_id})` | Give up on the word at 100%. |
+| `judge_source({observation_id, source})` | Choose `human` or `ai` after the word-guessing phase, then advance immediately to the next drawing. |
 
-คะแนนใช้ exact match หลัง trim, ยุบช่องว่าง และ lowercase ตามฝั่งคน ไม่รับ synonyms/plurals/typos เพิ่ม Reject ตัวอักษรไทยเหมือน Annotator ผลลัพธ์ tool ให้แค่ภาพ, ประเภทคำ, เปอร์เซ็นต์, หมายเลข trial และ action ที่ทำได้ ไม่บอกคำเฉลยหรือแหล่งจริง ไม่ส่ง `drawingId`, `origin`, stroke coordinates, รายการคำ หรือแผนภาพในอนาคต ผลถูก/ผิดอนุมานจากการเปลี่ยนขั้นได้เท่ากับฝั่งคน
+As in the human app, scoring trims and collapses whitespace, lowercases the guess, and requires an exact match. Synonyms, alternative plurals, and misspellings receive no special credit. The same input guard rejects Thai characters. Tools return the image, word category, reveal percentage, trial number, and available actions. The runner withholds answers, artist identities, `drawingId`, `origin`, stroke coordinates, the word list, and future trials. As in the human app, the phase transition can reveal whether a guess was correct.
 
-ทุก action ต้องใช้ `observation_id` ล่าสุด ซึ่งเปลี่ยนเมื่อสถานะเปลี่ยน เรียกหลาย tools ใน response เดียวจะถูกปฏิเสธทั้งชุด และใช้ sequential execution จึงไม่สามารถทายหลาย checkpoint โดยยังไม่เห็นภาพใหม่ได้
+Each action needs the latest `observation_id`, which changes with the state. The runner rejects a response that contains multiple tool calls and executes actions sequentially. The model must see the new observation before guessing at the next checkpoint.
 
-## ความจำและการเปรียบเทียบโมเดล
+## Session memory and model comparisons
 
-- แต่ละโมเดลเริ่ม session ใหม่สำหรับ participant แต่ละหมายเลข ลำดับภาพและ counterbalance ใช้ seeded plan เดียวกับคนหมายเลขนั้น
-- เก็บข้อความ, คำทาย และ action ก่อนหน้าใน session; ส่ง **เฉพาะภาพล่าสุด** ในแต่ละ request ภาพเก่าถูกแทนด้วยข้อความว่าเอาออกแล้ว เป็นนโยบาย `session-text-latest-image` เดียวกันทุกโมเดล ไม่ reset ความจำทุกภาพและไม่ใช้ LLM ตัวอื่นสรุปประวัติ
-- Prompt ไม่แจกรายการคำให้โมเดล ไม่มี memory ข้าม participant/ข้าม run
-- `temperature: 0`, `thinkingLevel: low`, output limit 4096 tokens เป็นค่าเริ่มต้น ยกเว้น GPT-6 Luna ตั้ง `temperature: null` ใน model spec เพื่อไม่ส่งพารามิเตอร์ที่ endpoint ไม่รองรับ (ใช้ sampling ของโมเดลเอง) Model spec อื่น override temperature เป็นตัวเลขได้ Thinking level เป็นคำขอที่ Pi map ตามความสามารถโมเดล ไม่ได้แปลว่าทุกโมเดลใช้ reasoning budget เท่ากัน ตรวจ payload ที่บันทึกไว้ประกอบการรายงาน
-- ไม่มี model fallback และปิด provider fallback ถ้าต้องการ pin ผู้ให้บริการด้วย ให้เพิ่ม `"providerOrder": ["ชื่อ provider จาก OpenRouter"]` ใน model spec แต่ละตัว ก่อนเริ่มชุดทดลองใหม่ ค่าเริ่มต้น OpenRouter ยังเลือก provider ให้แต่ละ request ได้
-- `answerMs`/`judgeMs` ใช้ schema ของ Annotator เดิม แต่รวมเวลา network, inference, render และ runner จึงไม่ใช่เวลาคิดล้วนและไม่ควรเทียบ reaction time กับคนโดยตรง
-- การทดลองจำนวนไม่ครบ 60 ภาพใช้ตรวจระบบ ผล accuracy ที่ export เป็นสัดส่วน 0–1 และเฉลี่ยเปอร์เซ็นต์ที่เห็นเฉพาะภาพที่ทายถูก แยกสถานะ incomplete/error ออกจากการทายผิด
+- Each model starts a fresh session for each participant number. The runner uses the same seeded trial order and source counterbalancing as the corresponding human participant.
+- The runner keeps the session’s earlier messages, guesses, and actions, and sends **only the latest image** with each request. Text markers replace earlier images. Every model uses this `session-text-latest-image` policy. Memory persists across drawings in a session, with no summarization by a second model.
+- The prompt keeps the word list hidden. Memory is isolated by participant and by run.
+- Defaults are `temperature: 0`, `thinkingLevel: low`, and a 4,096-token output limit. GPT-6 Luna specifies `temperature: null` to omit a parameter its endpoint does not support and use the model’s own sampling. Other model specs can set a numeric temperature. Pi maps the requested thinking level to each model’s capabilities, so reasoning budgets can differ. Consult the saved request payloads when reporting results.
+- Model and provider fallback are disabled. By default OpenRouter can choose a provider for each request. To pin a provider, add `"providerOrder": ["provider name from OpenRouter"]` to each model spec before starting a new experiment.
+- `answerMs` and `judgeMs` follow Annotator’s schema. They include network, inference, rendering, and runner time. Direct comparisons with human reaction times would mix those delays with decision time.
+- Runs with fewer than 60 trials serve as system checks. Exported accuracy ranges from 0 to 1. The mean percentage visible at recognition includes correct guesses only. Incomplete and failed trials are recorded separately from incorrect guesses.
 
-## ผลลัพธ์และ resume
+## Results and resuming a run
 
 ```text
 results/
-  live/                         # โมเดลจริงเท่านั้น
+  live/                         # Live model sessions
     qwen__qwen3.8-27b/
       participant-1/
         <timestamp-and-run-id>/
-          results.json          # metadata/config + records เฉลยสำหรับผู้จัด
-          results.csv           # หนึ่งแถวต่อ trial ที่จบครบทั้งสองคำถาม
-          summary.json          # accuracy, จำนวน trial, tokens และ cost
-          checkpoint.json       # state + transcript สำหรับ resume
-          events.jsonl          # request payload, response และ tool log
-          images/<sha256>.png   # ภาพที่ส่งให้โมเดล ใช้ hash เชื่อมกับ log
-  dry-run/                      # ข้อมูล mock แยกจากคะแนนจริง
-  tests/                        # artifacts จาก automated tests
+          results.json          # Metadata, configuration, trial records, and organizer answer key
+          results.csv           # One row per trial with both questions completed
+          summary.json          # Accuracy, trial count, tokens, and cost
+          checkpoint.json       # Saved state and transcript for resuming
+          events.jsonl          # Request payloads, responses, and tool events
+          images/<sha256>.png   # Images sent to the model, linked to log entries by hash
+  dry-run/                      # Mock results
+  tests/                        # Automated test artifacts
 ```
 
-ไฟล์ `results.json`/CSV/checkpoint มีเฉลยสำหรับผู้จัดเท่านั้น **ไม่ถูกป้อนกลับให้โมเดล** Request audit เก็บข้อความและ tool schemas ตามที่ส่งจริง ส่วน bytes ของภาพแทนด้วย SHA-256 ที่หา PNG ได้จาก `images/` ไม่บันทึก authorization headers หรือ key
+The JSON and CSV results and the checkpoint contain the organizer’s answer key. The runner keeps these files out of the model’s context. The request audit records messages and tool schemas as sent, and replaces image bytes with SHA-256 references to PNGs in `images/`. Authorization headers and keys are excluded.
 
-บันทึก attempt count ก่อนเรียก API และ commit state/transcript หลังจบแต่ละ turn กด Ctrl+C เพื่อหยุดอย่างเรียบร้อย หาก request มีปัญหา เก็บสถานะ `error` และหยุดโดยไม่เปลี่ยน trial ที่ยังตอบไม่ครบให้กลายเป็นคำตอบผิด:
+The runner saves the attempt count before each API request and commits state and transcript after each turn. Press Ctrl+C to stop cleanly. If a request fails, the session stops in the `error` state and the unfinished trial remains incomplete. Resume it with its output directory.
 
 ```powershell
 npm start -- --resume 'results/live/qwen__qwen3.8-27b/participant-1/<run-id>'
 ```
 
-Resume อ่าน mode, model, participant และ trial count จาก checkpoint ไม่ต้องส่ง flags เหล่านั้นซ้ำ ตรวจ hash ของ dataset, Annotator, runner, dependency lockfile, prompt และ config ก่อนต่อ ถ้าเปลี่ยนจะปฏิเสธเพื่อไม่ปนเงื่อนไขการทดลอง ต้องเริ่ม run ใหม่แทน มี process lock กันการเปิด run เดียวซ้อนกัน
+The checkpoint supplies the mode, model, participant number, and trial count. Before resuming, the runner checks hashes for the dataset, Annotator, runner, dependency lockfile, prompt, and configuration. A mismatch requires a new run to keep experimental conditions consistent. A process lock prevents two processes from opening the same run.
 
-ถ้าเครื่องดับก่อน commit turn ล่าสุด อาจต้องเรียก API สำหรับ turn นั้นใหม่และเสียค่า request ซ้ำได้ แต่ records ที่ commit แล้วจะไม่ถูกตอบซ้ำ ค่าใช้จ่ายของ request ที่ไม่มี response อาจไม่ถูกรายงานกลับมา
+A shutdown before a turn is committed can require another API request for that turn and incur a second charge. Committed trial records are preserved. The provider may omit usage for a request that received no response.
 
-ค่าจำกัดเริ่มต้นใน `models.json`: 1,500 requests/session, 40 turns/trial, $5/session และ timeout 120 วินาที/request ไม่มี automatic retry การเช็ก cost ใช้ usage ที่ provider ส่งกลับ หรือประมาณจาก catalog และหยุดก่อน request ถัดไป จึง **ไม่ใช่ hard billing cap** และอาจเกินด้วยค่า request ล่าสุด หากตั้ง `--model all --participant all` จะมี 20 sessions แต่ละ session มี limit ของตัวเอง
+The defaults in `models.json` are 1,500 requests per session, 40 turns per trial, $5 per session, and a 120-second request timeout. The runner checks reported usage or a catalog-based estimate before the next request and does not retry automatically. The final request can take the total over budget. With `--model all --participant all`, each of the 20 sessions has its own limits.
 
-## ตรวจสอบ
+## Verification
 
 ```powershell
 npm run check
 npm test
 ```
 
-Tests ครอบคลุมกติกาทายถูก/ผิด/ยอมแพ้, phase guards, stale observation, แผนทั้งห้าคน, ภาพ PNG checkpoint ที่ส่งออก, payload ไม่มีข้อมูลเฉลย, Pi/OpenRouter serialization สำหรับสี่โมเดล, HTTP failure + resume และ request limit ใช้ mock transport เท่านั้น ไม่มีคะแนนจากโมเดลจริงถูกสร้างโดย tests
+The tests cover correct and incorrect guesses, giving up, phase guards, stale observations, all five participant plans, checkpoint PNGs, and the exclusion of answer information from request payloads. They also exercise Pi/OpenRouter serialization for four models, HTTP failure and resume, and the request limit. Tests use mock transport and generate no live-model scores.
 
-TUI tests ตรวจ event/usage ที่แสดง, คำทายและ checkpoint, layout ที่ 40/60/80/120 columns, terminal escape injection, การเลื่อน/resize/คืน terminal, abort + resume และยืนยันว่า display callback ที่ผิดพลาดไม่เปลี่ยนผลทดลอง ภาพ preview จาก Dashboard จริงสร้างใหม่ได้ด้วย `npx tsx scripts/capture-tui.ts` (mock run)
+Dashboard tests cover displayed events and usage, guesses and checkpoints, layouts at 40, 60, 80, and 120 columns, terminal escape handling, scrolling, resizing, terminal restoration, abort and resume, and isolation of display callback failures from trial results. Regenerate previews from the real dashboard with `npx tsx scripts/capture-tui.ts` using a mock run.
 
-### ถ้า OpenRouter แจ้ง 404 “No endpoints found that can handle the requested parameters”
+### OpenRouter 404 “No endpoints found that can handle the requested parameters”
 
-Runner ไม่ส่ง `parallel_tool_calls` เพราะ endpoint บางตัวไม่ประกาศรองรับแม้ตั้งเป็น `false` และจะถูก `require_parameters: true` คัดออก การบังคับหนึ่ง action ต่อ response ยังคงทำใน runner ด้วย batch guard และ observation ID ไม่ได้อาศัยพารามิเตอร์ API ตัวนี้ การตรวจ catalog ก่อนเริ่ม run ตรวจชุด parameters ระดับ endpoint รวม temperature ด้วย ไม่ได้ตรวจแค่ว่าชื่อโมเดลรองรับ tools
+Some endpoints omit `parallel_tool_calls` from their supported parameters even when the value is `false`. With `require_parameters: true`, sending it would rule out those endpoints, so the runner omits it and enforces one action per response using its batch guard and observation IDs. The catalog preflight checks the actual endpoint parameter sets, including temperature and tool support.
 
-หาก run เดิมล้มเหลวตั้งแต่ request แรกและยังไม่มีคำตอบ ให้เริ่ม run ใหม่หลังแก้เวอร์ชัน เก็บ log เดิมไว้ได้ ไม่ต้องลบข้อมูลใด ๆ Checkpoint ของเวอร์ชันเก่าจะไม่ผ่าน hash check สำหรับ resume ตามนโยบายเดิม
+If a run failed on its first request before recording an answer, retain the old logs and start a new run with the corrected version. The resume hash check applies to checkpoints from older versions.
 
-ทดสอบการเชื่อมต่อจริงแบบหนึ่ง response ต่อโมเดลได้ด้วยคำสั่งนี้ (มีค่า API เล็กน้อย ใช้ภาพ 10% จริง แต่ไม่ execute tool หรือสร้าง trial records):
+The following live probe makes one billable request per model using a real 10% image. It inspects the response without executing tools or creating trial records.
 
 ```powershell
 npx tsx scripts/probe-openrouter.ts --model all
 ```
 
-รายงานอยู่ใต้ `results/diagnostics/` แยกจากผลทดลอง Routing tests ใช้ parameters ของ request ที่ล้มเหลวจริงและ snapshot ของ public endpoint catalog เพื่อกันปัญหาเดิมกลับมา
+Reports go under `results/diagnostics/`. The routing regression tests use the parameters from the original failing request and a snapshot of the public endpoint catalog.
 
-การเพิ่ม TUI เปลี่ยน hash ของ harness/dependencies ตามนโยบายเดิม จึง resume checkpoint จากเวอร์ชันก่อนเพิ่ม TUI ไม่ได้ ให้เก็บผลเดิมและเริ่ม run ใหม่
+Adding the dashboard changed the harness and dependency hashes. Keep earlier results and start a new run for checkpoints from before that change.
 
-เอกสารอ้างอิง: [Pi Agent Core](https://github.com/badlogic/pi-mono/tree/main/packages/agent), [Pi AI](https://github.com/badlogic/pi-mono/tree/main/packages/ai), [OpenRouter tool calling](https://openrouter.ai/docs/guides/features/tool-calling)
+Further reading. [Pi Agent Core](https://github.com/badlogic/pi-mono/tree/main/packages/agent), [Pi AI](https://github.com/badlogic/pi-mono/tree/main/packages/ai), [OpenRouter tool calling](https://openrouter.ai/docs/guides/features/tool-calling)
 
-## Gemini ผ่าน Google Cloud Vertex AI
+## Gemini on Google Cloud Vertex AI
 
-ใช้ `models-vertex-64k.json` กับ Pi provider `google-vertex` เพื่อส่งภาพไปยัง Gemini โดยตรงด้วย Application Default Credentials (ADC) ค่า `vertex.project` และ `vertex.location` ระบุโปรเจกต์และตำแหน่งปลายทางของคำขอ บัญชี ADC ต้องมีสิทธิ์เรียก Vertex AI ในโปรเจกต์ที่เปิด billing และ API แล้ว
+Use `models-vertex-64k.json` with Pi’s `google-vertex` provider to send drawings directly to Gemini with Application Default Credentials (ADC). The `vertex.project` and `vertex.location` fields select the destination. The ADC identity needs permission to call Vertex AI in a project with billing and the API enabled.
 
-จาก CMD ในโฟลเดอร์ ai-guess:
+In a Command Prompt opened in `ai-guess/`, run the following command.
 
 ```cmd
 npm run tui -- --continue --config models-vertex-64k.json --participant all --concurrency 5
 ```
 
-แต่ละ session มี 60 trials ค่าเริ่มต้นของ config นี้คือ thinking ระดับ medium, output สูงสุด 65,536 tokens ต่อ request และวงเงินประมาณ $8 ต่อ session ตัวรันคำนวณค่าใช้จ่ายจาก usage กับราคาใน Pi catalog ส่วนยอดเรียกเก็บจริงดูได้ที่ Google Cloud Billing ผลอยู่ใน `results/live/vertex__gemini-3.8-flash/` หากต้องการทดสอบแบบออฟไลน์ใช้ `npm run dry-run -- --config models-vertex-64k.json --trials 1` ซึ่งเรียก SDK ผ่าน mock stream บนเครื่อง
+Each session contains 60 trials. This configuration requests medium thinking, allows up to 65,536 output tokens per request, and budgets an estimated $8 per session. The runner estimates cost from usage and Pi catalog prices. Google Cloud Billing provides the actual charges. Results go under `results/live/vertex__gemini-3.8-flash/`. For an offline check, run `npm run dry-run -- --config models-vertex-64k.json --trials 1` to exercise the SDK against a local mock stream.

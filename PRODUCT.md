@@ -34,7 +34,7 @@ Pipeline, in order:
 1. **AI drawings:** stroke-generating scripts in the project root (`quickdraw_batch.py`, `v2_objects.py`, `v2_actions.py`, `v2_adjectives.py`, `dragon_mouse.py`) were replayed as pen input into **CrossDraw** (`laleng-canvas/`, local at `http://127.0.0.1:5173`). The results were exported to `exports/quickdraw-all/` by `export_receiver.py` and checked and packaged by `package_exports.py`.
 2. **Human drawings:** `exports/CrossDraw_human/`. Nouns come from Google Quick, Draw! `full_simplified_<word>.ndjson` files. Verbs and adjectives are per-drawing JSON with timing plus MP4 replays, in folders `1`–`5` (folder = variant).
 3. **Build:** `annotate-app/scripts/build-data.mjs` merges both sets into `annotate-app/src/data/drawings.json` (300 drawings). For each noun it picks 5 drawings marked `recognized`, using a fixed seed.
-4. **Sessions** in the annotation app (**ทายภาพวาด**, `annotate-app/`) on the shared computer:
+4. **Sessions** in the annotation app (**Annotator**, `annotate-app/`) on the shared computer:
    - Each participant enters their number and gets their 60 trials.
    - Every trial shows the word's category and starts at the 10% checkpoint.
    - At each checkpoint the participant gets one free-text guess, or can press "Show more" to move to the next checkpoint without guessing.
@@ -61,7 +61,7 @@ Pipeline, in order:
 
 ## Brand Commitments
 
-- Names: **ทายภาพวาด** is the annotation app's working name in docs only. The user asked that it never appear on screen (no header brand, no welcome title). **CrossDraw** is the drawing canvas.
+- Names: **Annotator** is the annotation app's working name in docs only. The user asked that it never appear on screen (no header brand, no welcome title). **CrossDraw** is the drawing canvas.
 - No "·" (middle dot) separators anywhere in the interface. Use spacing, line breaks or separate elements instead.
 - Voice: plain, instructional English for participants, in short sentences that are easy to read for people whose first language is Thai.
 - Look (chosen by the user, 2026-11-17): the category standard for survey and form tools, at the craft level of **Typeform, Tally and Qualtrics**, rather than a themed visual world.

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-11-17T00:00:00Z",
-  "title": "Design System: ทายภาพวาด (annotate-app)",
+  "title": "Design System: Annotator (annotate-app)",
   "extensions": {
     "colorMeta": {
       "accent": {
@@ -411,7 +411,7 @@
       "kind": "input",
       "refersTo": "field",
       "description": "Bordered form field with a blue focus ring and a red invalid state.",
-      "html": "<input class=\"ds-field\" placeholder=\"Type your answer, e.g. apple\" /> <input class=\"ds-field\" aria-invalid=\"true\" value=\"แมว\" />",
+      "html": "<input class=\"ds-field\" placeholder=\"Type your answer, e.g. apple\" /> <input class=\"ds-field\" aria-invalid=\"true\" required placeholder=\"Enter a guess\" />",
       "css": ".ds-field { height: 48px; padding: 0 14px; border: 1px solid #d1d5db; border-radius: 8px; background: #fff; color: #111827; font: 400 1.125rem/1.5 'Noto Sans Thai Variable', 'Leelawadee UI', 'Segoe UI', sans-serif; outline: none; transition: border-color 0.12s, box-shadow 0.12s; } .ds-field::placeholder { color: #6b7280; } .ds-field:hover { border-color: #9ca3af; } .ds-field:focus { border-color: #2563eb; box-shadow: 0 0 0 3px rgb(37 99 235 / 0.18); } .ds-field[aria-invalid='true'] { border-color: #dc2626; box-shadow: 0 0 0 3px rgb(220 38 38 / 0.14); }"
     },
     {
